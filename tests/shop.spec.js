@@ -1,5 +1,5 @@
 const {test, expect} = require('@playwright/test');
-
+const path = require('path');
 import * as XLSX from 'xlsx'
 let totalprice=0;
 test("shop data driven", async({page})=>{
@@ -13,7 +13,9 @@ test("shop data driven", async({page})=>{
     });
     await expect(productNames.first()).toBeVisible();
 
-    const workbook = XLSX.readFile("C:\\Users\\bharath\\Desktop\\productNames.xlsx");
+    const excelpath=path.join(__dirname,'..','test-data','productNames.xlsx');
+
+    const workbook = XLSX.readFile(excelpath);
     const sheet=workbook.Sheets[workbook.SheetNames[0]];
     const data = XLSX.utils.sheet_to_json(sheet);
     
@@ -40,7 +42,7 @@ test("shop data driven", async({page})=>{
 
     const updatedata=XLSX.utils.json_to_sheet(data);
     workbook.Sheets[workbook.SheetNames[0]]=updatedata
-    XLSX.writeFile(workbook,"C:\\Users\\bharath\\Desktop\\productNames.xlsx");
+    XLSX.writeFile(workbook,excelpath);
 
     await page.locator('[routerlink="/dashboard/cart"]').click();
 

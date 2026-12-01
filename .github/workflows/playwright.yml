@@ -35,14 +35,23 @@ jobs:
       - name: Check Node.js version
         run: node -v
 
-      - name: Run playwright tests
-        run: npx playwright test tests/shop.spec.js --headed
+      - name: Run Playwright tests
+        run: npx playwright test tests/shop.spec.js --project=chromium
 
-      - name: Upload Cucumber report
+      - name: Upload Playwright Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-report
-          path: reports/
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload Updated Excel File
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: updated-productNames
+          path: test-data/productNames.xlsx
           if-no-files-found: ignore
           retention-days: 30
